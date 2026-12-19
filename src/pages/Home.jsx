@@ -1,141 +1,88 @@
-import React from 'react';
-import { ExternalLink, ArrowRight, Activity } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { Boxes, ReceiptText, Stethoscope, CodeXml } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import Logo from '../components/Logo';
+import Window from '../components/Window';
+
+// Each product keeps its own colour (--product-<id> in index.css), used only on its icon and sticker.
+const PROGRAMS = [
+  { id: 'stockmachine', name: 'StockMachine', domain: 'stockmachine.online', sticker: 'stock', Icon: Boxes },
+  { id: 'merchantgo', name: 'MerchantGo', domain: 'merchantgo.store', sticker: 'pos', Icon: ReceiptText },
+  { id: 'quiromedic', name: 'QuiroMedic', domain: 'quiromedic.site', sticker: 'clinic', Icon: Stethoscope },
+  { id: 'lumexio', name: 'Lumexio', domain: 'lumexio.site', sticker: 'dev', Icon: CodeXml },
+];
+const COFFEE = 'https://buy.stripe.com/aFa3cw4SR4iKerM8TgdnW00';
 
 export default function Home() {
   const { t } = useApp();
+  const { hash } = useLocation();
+  const [open, setOpen] = useState(() => new Set(PROGRAMS.map(program => program.id)));
+  const toggle = id => setOpen(current => {
+    const next = new Set(current);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    return next;
+  });
 
-  const projects = [
-    {
-      title: 'StockMachine Service',
-      badge: t('proj.stockmachine.badge'),
-      domain: 'stockmachine.online',
-      url: 'https://stockmachine.online',
-      desc: t('proj.stockmachine.desc'),
-      tags: ['Inventory System', 'VPS Domain Data', 'GitHub Releases'],
-      color: '#e62429'
-    },
-    {
-      title: 'MerchantGo POS & Cashout',
-      badge: t('proj.merchantgo.badge'),
-      domain: 'merchantgo.store',
-      url: 'https://merchantgo.store',
-      desc: t('proj.merchantgo.desc'),
-      tags: ['Restaurant POS', 'Hosted Web App', 'Source Clients', 'No Public Installers'],
-      color: '#ff6b00'
-    },
-    {
-      title: 'QuiroMedic Health Records',
-      badge: t('proj.quiromedic.badge'),
-      domain: 'quiromedic.site',
-      url: 'https://quiromedic.site',
-      desc: t('proj.quiromedic.desc'),
-      tags: ['Patient Records', 'Browser App', 'No Native Apps'],
-      color: '#00b368'
-    },
-    {
-      title: 'Lumexio Engineering Hub',
-      badge: t('proj.lumexio.badge'),
-      domain: 'lumexio.site',
-      url: 'https://lumexio.site',
-      desc: t('proj.lumexio.desc'),
-      tags: ['System Architecture', 'Software Portfolio', 'Technical Excellence', 'Principal Command'],
-      color: '#2cb67d'
-    }
-  ];
+  // A desktop icon opens its program's window and brings it into view.
+  const launch = id => {
+    setOpen(current => new Set(current).add(id));
+    requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      target?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      target?.querySelector('a, button')?.focus({ preventScroll: true });
+    });
+  };
+
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
 
   return (
-    <div className="animate-fade-in">
+    <main className="desktop">
+      <header className="hero">
+        <Logo animate className="hero-logo" />
+        <h1 className="hero-name">{t('brand.name')}</h1>
+        <p className="hero-line">{t('hero.line')}</p>
+        <p className="hero-made">{t('hero.made')}</p>
+      </header>
 
-      {/* HERO SECTION */}
-      <section style={{ padding: '90px 0 40px', position: 'relative', textAlign: 'center' }}>
-        <div className="container" style={{ maxWidth: '800px' }}>
+      <nav className="icons" id="programs" aria-label={t('desk.label')}>
+        {PROGRAMS.map(({ id, name, Icon }) => (
+          <button key={id} type="button" className="desk-icon" onClick={() => launch(id)} style={{ '--tint': `var(--product-${id})` }}>
+            <Icon aria-hidden="true" size={40} strokeWidth={1.75} />
+            <span>{name}</span>
+          </button>
+        ))}
+      </nav>
 
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 16px', background: 'rgba(0, 179, 104, 0.15)', borderRadius: '999px', border: '1px solid rgba(0, 179, 104, 0.4)', marginBottom: '24px' }}>
-            <Activity size={16} color="#00b368" />
-            <span style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-main)' }}>
-              {t('home.hero.badge')}
-            </span>
-          </div>
+      <div className="windows">
+        {PROGRAMS.map(({ id, name, domain, sticker, Icon }) => (
+          <Window
+            key={id}
+            id={id}
+            title={name}
+            icon={<Icon size={16} strokeWidth={2.25} />}
+            sticker={sticker}
+            stickerColor={`var(--product-${id})`}
+            open={open.has(id)}
+            onToggle={() => toggle(id)}
+            status={[t('status.live'), t(`proj.${id}.platforms`)]}
+          >
+            <p>{t(`proj.${id}.desc`)}</p>
+            <a className="btn95 btn-go" href={`https://${domain}`} target="_blank" rel="noreferrer">{t('proj.open', { domain })}</a>
+          </Window>
+        ))}
 
-          <h1 style={{ fontSize: '3.5rem', fontWeight: 800, letterSpacing: '-0.03em', marginBottom: '20px', color: 'var(--text-main)' }}>
-            {t('home.hero.title')}
-          </h1>
-
-          <p style={{ fontSize: '1.25rem', color: 'var(--text-muted)', maxWidth: '600px', margin: '0 auto 40px', lineHeight: 1.6 }}>
-            {t('home.hero.subtitle')}
+        <Window id="about" title={t('about.title')} className="win-about">
+          <p>{t('about.body')}</p>
+          <p className="about-links">
+            <a href="mailto:lumexio.dev@gmail.com">{t('about.contact')}</a>
+            <a href={COFFEE} target="_blank" rel="noreferrer">{t('about.coffee')}</a>
           </p>
-
-          <div style={{ display: 'flex', gap: '16px', justifyContent: 'center' }}>
-            <a href="#portfolio" className="btn-primary" style={{ fontSize: '1.05rem', padding: '15px 32px' }}>
-              {t('home.hero.cta')} <ArrowRight size={18} />
-            </a>
-          </div>
-
-        </div>
-      </section>
-
-      {/* PORTFOLIO SHOWCASE SECTION */}
-      <section id="portfolio" style={{ padding: '40px 0 80px' }}>
-        <div className="container">
-
-          <div className="grid-3">
-            {projects.map((p, i) => (
-              <div key={i} className="glass-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', borderTop: `3px solid ${p.color}` }}>
-                <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '4px 10px', background: 'rgba(255,255,255,0.08)', borderRadius: '6px', color: p.color }}>
-                      {p.badge}
-                    </span>
-                    <a href={p.url} target="_blank" rel="noreferrer" title="Launch Production App">
-                      <ExternalLink size={18} color="var(--text-muted)" className="hover:text-white transition-all" />
-                    </a>
-                  </div>
-
-                  <h3 style={{ fontSize: '1.5rem', marginBottom: '10px', color: 'var(--text-main)' }}>{p.title}</h3>
-                  <a href={p.url} target="_blank" rel="noreferrer" style={{ fontSize: '0.85rem', color: p.color, fontWeight: 600, display: 'inline-block', marginBottom: '16px' }}>
-                    ➔ {p.domain}
-                  </a>
-
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '24px', lineHeight: 1.5 }}>
-                    {p.desc}
-                  </p>
-                </div>
-
-                <div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '22px' }}>
-                    {p.tags.map((tag, idx) => (
-                      <span key={idx} style={{ fontSize: '0.75rem', padding: '3px 9px', background: 'var(--bg-main)', borderRadius: '4px', color: 'var(--text-muted)', border: '1px solid var(--border-glass)' }}>
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  <a href={p.url} target="_blank" rel="noreferrer" style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '8px',
-                    width: '100%',
-                    padding: '12px',
-                    backgroundColor: 'rgba(255,255,255,0.05)',
-                    border: '1px solid var(--border-glass)',
-                    color: 'var(--text-main)',
-                    borderRadius: 'var(--radius-md)',
-                    fontWeight: 600,
-                    fontSize: '0.9rem',
-                    transition: '0.2s all'
-                  }} className="hover:border-glow">
-                    {t('home.project.access')} <ArrowRight size={16} />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-    </div>
+          <p className="about-copy">{t('about.copy')}</p>
+        </Window>
+      </div>
+    </main>
   );
 }
