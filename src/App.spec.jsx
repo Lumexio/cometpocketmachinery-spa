@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react';
 import App from './App';
 
-describe('Comet Pocket Machinery desktop', () => {
+describe('Comet Pocket Machinery site', () => {
   beforeEach(() => {
     localStorage.clear();
     localStorage.setItem('cpm-lang', 'en');
@@ -11,43 +11,29 @@ describe('Comet Pocket Machinery desktop', () => {
   });
   afterEach(() => cleanup());
 
-  it('shows the studio and one program window per product, each with a link to its site', () => {
+  it('shows the studio, its logo and one panel per product with a link to its site', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Comet Pocket Machinery' })).toBeDefined();
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/software for shops, kitchens and clinics/);
+    expect(screen.getByRole('img', { name: 'Comet Pocket Machinery' }).getAttribute('src')).toBe('/cpm-logo.webp');
     for (const [name, domain] of [['StockMachine', 'stockmachine.online'], ['MerchantGo', 'merchantgo.store'], ['QuiroMedic', 'quiromedic.site'], ['Lumexio', 'lumexio.site']]) {
-      const win = screen.getByRole('region', { name });
-      expect(within(win).getByRole('link', { name: `Open ${domain}` }).getAttribute('href')).toBe(`https://${domain}`);
+      const panel = screen.getByRole('region', { name });
+      expect(within(panel).getByRole('link', { name: `Open ${domain}` }).getAttribute('href')).toBe(`https://${domain}`);
     }
-    expect(screen.getByText(/Point of sale for coffee shops/)).toBeDefined();
+    const merchantgo = screen.getByRole('region', { name: 'MerchantGo' });
+    expect(within(merchantgo).getAllByRole('listitem').map(item => item.textContent)).toEqual(['Live', 'Web', 'Windows', 'Linux', 'Android']);
   });
 
-  it('collapses a window and opens it again from its desktop icon', () => {
+  it('switches language from the top bar and remembers it', () => {
     render(<App />);
-    const win = screen.getByRole('region', { name: 'MerchantGo' });
-    fireEvent.click(within(win).getByRole('button', { name: 'Collapse window' }));
-    expect(within(win).getByRole('button', { name: 'Expand window' }).getAttribute('aria-expanded')).toBe('false');
-    fireEvent.click(within(screen.getByRole('navigation', { name: 'Programs' })).getByRole('button', { name: 'MerchantGo' }));
-    expect(within(win).getByRole('button', { name: 'Collapse window' }).getAttribute('aria-expanded')).toBe('true');
+    fireEvent.change(screen.getByLabelText('Language'), { target: { value: 'es' } });
+    expect(document.documentElement.lang).toBe('es');
+    expect(localStorage.getItem('cpm-lang')).toBe('es');
+    expect(screen.getByRole('heading', { name: 'Productos' })).toBeDefined();
   });
 
-  it('opens the Start menu and closes it with Escape', () => {
-    render(<App />);
-    const start = screen.getByRole('button', { name: 'Start' });
-    fireEvent.click(start);
-    expect(start.getAttribute('aria-expanded')).toBe('true');
-    expect(within(document.getElementById('start-menu')).getByRole('link', { name: 'Control Panel' }).getAttribute('href')).toBe('/settings');
-    fireEvent.keyDown(document, { key: 'Escape' });
-    expect(start.getAttribute('aria-expanded')).toBe('false');
-  });
-
-  it('changes wallpaper and language in the Control Panel and keeps them', () => {
+  it('sends old settings links to the home page', () => {
     window.history.pushState({}, 'Test', '/settings');
     render(<App />);
-    fireEvent.click(screen.getByLabelText('Classic teal'));
-    expect(document.documentElement.dataset.wallpaper).toBe('teal');
-    expect(localStorage.getItem('cpm-wallpaper')).toBe('teal');
-    fireEvent.click(screen.getByLabelText('Español'));
-    expect(document.documentElement.lang).toBe('es');
-    expect(screen.getByRole('heading', { name: 'Panel de control' })).toBeDefined();
+    expect(window.location.pathname).toBe('/');
   });
 });
