@@ -13,7 +13,7 @@ export default function Legal({ page }) {
       <Window id={`legal-${page}`} title={doc.title}>
         <article className="legal">
           <h1 className="display">{doc.title}</h1>
-          <p className="fine">{text.updated}</p>
+          <p className="fine">{doc.updated}</p>
           {doc.sections.map(section => (
             <section key={section.h}>
               <h2>{section.h}</h2>

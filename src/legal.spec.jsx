@@ -61,6 +61,28 @@ describe('legal pages', () => {
     scrollTo.mockRestore();
   });
 
+  it('scroll to Products again when the link is clicked twice', () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.history.pushState({}, 'Test', '/');
+    render(<App />);
+    const link = screen.getByRole('link', { name: 'Products' });
+    fireEvent.click(link);
+    fireEvent.click(link);
+    expect(scrollIntoView).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignore a malformed fragment instead of crashing', () => {
+    window.history.pushState({}, 'Test', '/terms#%E0%A4%A');
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Terms of Use');
+  });
+
+  it('date each document on its own', () => {
+    expect(legal.en.privacy.updated).toContain('December 30');
+    expect(legal.en.terms.updated).toContain('December 29');
+  });
+
   it('show the privacy policy with the contact address, in the chosen language', () => {
     window.history.pushState({}, 'Test', '/privacy');
     render(<App />);

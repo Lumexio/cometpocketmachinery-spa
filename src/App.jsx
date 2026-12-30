@@ -5,15 +5,21 @@ import Home from './pages/Home';
 import Legal from './pages/Legal';
 import { AppProvider } from './context/AppContext';
 
+// A malformed fragment (/#%) is treated as no section rather than crashing the page.
+function sectionId(hash) {
+  try { return decodeURIComponent(hash.slice(1)); } catch { return ''; }
+}
+
 // Links to a section (/#products) scroll to it once the page has rendered; other links start a page at its top.
 // Back and Forward (POP) keep the position the browser restores.
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const navigation = useNavigationType();
+  // key changes on every navigation, so clicking Products again scrolls back to it.
   useEffect(() => {
-    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    if (hash) document.getElementById(sectionId(hash))?.scrollIntoView();
     else if (navigation !== 'POP') window.scrollTo(0, 0);
-  }, [pathname, hash, navigation]);
+  }, [pathname, hash, key, navigation]);
   return null;
 }
 
