@@ -9,6 +9,7 @@ and this project follows semantic versioning when releases are tagged.
 
 ### Added
 
+- Privacy Policy (`/privacy`) and Terms of Use (`/terms`) in all five languages, linked from the footer.
 - AI contribution guidance, repository templates, and pull-request validation.
 - Dependabot updates for npm packages and GitHub Actions.
 

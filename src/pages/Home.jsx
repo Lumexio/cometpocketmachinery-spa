@@ -1,5 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { legal } from '../legal';
 import Logo from '../components/Logo';
 import Window from '../components/Window';
 
@@ -13,7 +15,8 @@ const PRODUCTS = [
 const COFFEE = 'https://buy.stripe.com/aFa3cw4SR4iKerM8TgdnW00';
 
 export default function Home() {
-  const { t } = useApp();
+  const { t, language } = useApp();
+  const terms = legal[language] || legal.en;
   return (
     <main className="page">
       <section className="hero">
@@ -53,6 +56,8 @@ export default function Home() {
         <p className="about-links">
           <a href="mailto:lumexio.dev@gmail.com">{t('about.contact')}</a>
           <a href={COFFEE} target="_blank" rel="noreferrer">{t('about.coffee')}</a>
+          <Link to="/privacy">{terms.privacyLink}</Link>
+          <Link to="/terms">{terms.termsLink}</Link>
         </p>
         <p className="fine">{t('about.copy')}</p>
       </footer>

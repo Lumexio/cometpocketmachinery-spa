@@ -201,6 +201,12 @@ a { color: var(--comet); }
 .about-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .about-links a { color: var(--ink); font: 600 var(--step-0) var(--mono); }
 
+/* ---------- Legal pages ---------- */
+.legal { display: grid; gap: 18px; max-width: 72ch; }
+.legal .display { font-size: var(--step-3); }
+.legal h2 { font: 600 var(--step-1) / 1.3 var(--mono); margin-bottom: 6px; }
+.legal p { overflow-wrap: anywhere; }
+
 /* ---------- Small screens ---------- */
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; gap: 40px; margin-bottom: 72px; }
