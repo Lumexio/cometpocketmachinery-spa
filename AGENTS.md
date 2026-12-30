@@ -9,7 +9,8 @@ domain configured by `CNAME`.
 ## Repository Structure
 
 - `src/App.jsx` — application shell and route registration
-- `src/pages/` — route-level pages
+- `src/pages/` — route-level pages (home, and `Legal.jsx` for `/privacy` and `/terms`)
+- `src/legal.js` — privacy policy and terms text in all five languages; keep it aligned with what the site actually collects
 - `src/components/` — shared page chrome and reusable components
 - `src/index.css` and `src/App.css` — global and application styles
 - `public/` — assets copied as-is by Vite
@@ -25,11 +26,12 @@ Use the npm lockfile and run commands from the repository root:
 ```bash
 npm ci
 npm run lint
+npm test
 npm run build
 ```
 
-Use `npm run dev` for local development. There is currently no automated test
-suite; lint and production build are the required lightweight checks.
+Use `npm run dev` for local development. `npm test` runs the Vitest specs in
+`src/`; lint, tests and the production build are the required checks.
 
 ## Conventions
 
