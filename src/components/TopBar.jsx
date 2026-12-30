@@ -14,7 +14,7 @@ export default function TopBar() {
         <span className="brand-name">{t('brand.name')}</span>
       </Link>
       <nav className="topnav" aria-label={t('nav.products')}>
-        <a href="#products">{t('nav.products')}</a>
+        <a href="/#products">{t('nav.products')}</a>
         <a href="https://lumexio.site" target="_blank" rel="noreferrer">{t('nav.founder')}</a>
       </nav>
       {/* ds-allow-native-select: five fixed options; the native control is the accessible choice */}
