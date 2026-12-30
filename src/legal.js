@@ -5,7 +5,7 @@ export const legal = {
   en: {
     privacyLink: 'Privacy Policy',
     termsLink: 'Terms of Use',
-    updated: 'Last updated: December 29, 2026',
+    updated: 'Last updated: December 30, 2026',
     privacy: {
       title: 'Privacy Policy',
       sections: [
@@ -31,7 +31,7 @@ export const legal = {
   es: {
     privacyLink: 'Aviso de privacidad',
     termsLink: 'Términos de uso',
-    updated: 'Última actualización: 29 de diciembre de 2026',
+    updated: 'Última actualización: 30 de diciembre de 2026',
     privacy: {
       title: 'Aviso de privacidad',
       sections: [
@@ -57,7 +57,7 @@ export const legal = {
   fr: {
     privacyLink: 'Politique de confidentialité',
     termsLink: 'Conditions d’utilisation',
-    updated: 'Dernière mise à jour : 29 décembre 2026',
+    updated: 'Dernière mise à jour : 30 décembre 2026',
     privacy: {
       title: 'Politique de confidentialité',
       sections: [
@@ -83,7 +83,7 @@ export const legal = {
   ja: {
     privacyLink: 'プライバシーポリシー',
     termsLink: '利用条件',
-    updated: '最終更新日：2026年12月29日',
+    updated: '最終更新日：2026年12月30日',
     privacy: {
       title: 'プライバシーポリシー',
       sections: [
@@ -109,7 +109,7 @@ export const legal = {
   ru: {
     privacyLink: 'Политика конфиденциальности',
     termsLink: 'Условия использования',
-    updated: 'Последнее обновление: 29 декабря 2026 г.',
+    updated: 'Последнее обновление: 30 декабря 2026 г.',
     privacy: {
       title: 'Политика конфиденциальности',
       sections: [
