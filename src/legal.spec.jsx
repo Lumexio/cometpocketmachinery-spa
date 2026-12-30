@@ -26,6 +26,16 @@ describe('legal pages', () => {
     expect(within(footer).getByRole('link', { name: 'Terms of Use' }).getAttribute('href')).toBe('/terms');
   });
 
+  it('name every outside service the site loads', () => {
+    for (const [code] of LANGUAGES) expect(legal[code].privacy.sections.map(s => s.p).join(' '), code).toContain('Google Fonts');
+  });
+
+  it('send the Products link back to the home page section', () => {
+    window.history.pushState({}, 'Test', '/privacy');
+    render(<App />);
+    expect(screen.getByRole('link', { name: 'Products' }).getAttribute('href')).toBe('/#products');
+  });
+
   it('show the privacy policy with the contact address, in the chosen language', () => {
     window.history.pushState({}, 'Test', '/privacy');
     render(<App />);

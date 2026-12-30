@@ -11,7 +11,7 @@ export const legal = {
       sections: [
         { h: 'Who is responsible', p: 'Comet Pocket Machinery is the trade name of an individual (persona física) based in Ciudad Juárez, Chihuahua, Mexico, responsible for personal data under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP). Contact: {email}.' },
         { h: 'What this site collects', p: 'Nothing about you: no accounts, no forms, no cookies, no analytics. It only remembers your language choice in your browser.' },
-        { h: 'Hosting', p: 'The site is hosted on GitHub Pages. Like any web host, GitHub may record your IP address to deliver and protect the site, under its own privacy statement.' },
+        { h: 'Hosting', p: 'The site is hosted on GitHub Pages. Like any web host, GitHub may record your IP address to deliver and protect the site, under its own privacy statement. The fonts load from Google Fonts, so Google also receives your IP address when the page opens.' },
         { h: 'Email', p: 'If you write to us, we use your address and message only to reply.' },
         { h: 'Our products', p: 'StockMachine, MerchantGo and QuiroMedic each have their own privacy policy on their own site, which applies when you use them.' },
         { h: 'Your rights', p: 'To access, correct or delete anything we hold about you, or to object to its use (ARCO rights), write to {email}; we answer within 20 business days.' },
@@ -37,7 +37,7 @@ export const legal = {
       sections: [
         { h: 'Responsable', p: 'Comet Pocket Machinery es el nombre comercial de una persona física con domicilio en Ciudad Juárez, Chihuahua, México, responsable de los datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP). Contacto: {email}.' },
         { h: 'Qué recaba este sitio', p: 'Nada sobre ti: sin cuentas, sin formularios, sin cookies y sin analítica. Solo recuerda en tu navegador el idioma que elegiste.' },
-        { h: 'Alojamiento', p: 'El sitio está alojado en GitHub Pages. Como cualquier servicio de alojamiento, GitHub puede registrar tu dirección IP para entregar y proteger el sitio, conforme a su propia declaración de privacidad.' },
+        { h: 'Alojamiento', p: 'El sitio está alojado en GitHub Pages. Como cualquier servicio de alojamiento, GitHub puede registrar tu dirección IP para entregar y proteger el sitio, conforme a su propia declaración de privacidad. Las fuentes tipográficas se cargan desde Google Fonts, por lo que Google también recibe tu dirección IP al abrir la página.' },
         { h: 'Correo', p: 'Si nos escribes, usamos tu dirección y tu mensaje solo para responderte.' },
         { h: 'Nuestros productos', p: 'StockMachine, MerchantGo y QuiroMedic tienen cada uno su propio aviso de privacidad en su sitio, que aplica cuando los usas.' },
         { h: 'Tus derechos', p: 'Para acceder, rectificar o cancelar cualquier dato que tengamos sobre ti, u oponerte a su uso (derechos ARCO), escribe a {email}; responderemos en un plazo máximo de 20 días hábiles.' },
@@ -63,7 +63,7 @@ export const legal = {
       sections: [
         { h: 'Responsable', p: 'Comet Pocket Machinery est le nom commercial d’une personne physique (persona física) établie à Ciudad Juárez, Chihuahua, Mexique, responsable des données personnelles au sens de la loi fédérale mexicaine sur la protection des données personnelles détenues par les particuliers (LFPDPPP). Contact : {email}.' },
         { h: 'Ce que ce site collecte', p: 'Rien sur vous : ni compte, ni formulaire, ni cookies, ni outils d’analyse. Il mémorise seulement votre choix de langue dans votre navigateur.' },
-        { h: 'Hébergement', p: 'Le site est hébergé sur GitHub Pages. Comme tout hébergeur, GitHub peut enregistrer votre adresse IP pour diffuser et protéger le site, selon sa propre déclaration de confidentialité.' },
+        { h: 'Hébergement', p: 'Le site est hébergé sur GitHub Pages. Comme tout hébergeur, GitHub peut enregistrer votre adresse IP pour diffuser et protéger le site, selon sa propre déclaration de confidentialité. Les polices sont chargées depuis Google Fonts : Google reçoit donc aussi votre adresse IP à l’ouverture de la page.' },
         { h: 'E-mail', p: 'Si vous nous écrivez, nous utilisons votre adresse et votre message uniquement pour vous répondre.' },
         { h: 'Nos produits', p: 'StockMachine, MerchantGo et QuiroMedic ont chacun leur propre politique de confidentialité sur leur site, qui s’applique lorsque vous les utilisez.' },
         { h: 'Vos droits', p: 'Pour accéder à toute donnée que nous détenons sur vous, la rectifier ou la supprimer, ou vous opposer à son utilisation (droits ARCO), écrivez à {email} ; nous répondons sous 20 jours ouvrés.' },
@@ -89,7 +89,7 @@ export const legal = {
       sections: [
         { h: '責任者', p: 'Comet Pocket Machineryは、メキシコ・チワワ州シウダー・フアレスを拠点とする個人事業主（persona física）の商号です。この個人が、メキシコの「私人が保有する個人データの保護に関する連邦法（LFPDPPP）」に基づき個人データに責任を負います。連絡先：{email}。' },
         { h: 'このサイトが収集する情報', p: 'お客様に関する情報は何も収集しません。アカウント、フォーム、Cookie、分析ツールはありません。ブラウザに言語の選択だけを保存します。' },
-        { h: 'ホスティング', p: 'このサイトはGitHub Pagesでホストされています。一般的なウェブホストと同様に、GitHubはサイトの配信と保護のためにIPアドレスを記録することがあり、その取り扱いはGitHub自身のプライバシーステートメントに従います。' },
+        { h: 'ホスティング', p: 'このサイトはGitHub Pagesでホストされています。一般的なウェブホストと同様に、GitHubはサイトの配信と保護のためにIPアドレスを記録することがあり、その取り扱いはGitHub自身のプライバシーステートメントに従います。フォントはGoogle Fontsから読み込まれるため、ページを開くとGoogleにもIPアドレスが送信されます。' },
         { h: 'メール', p: 'お問い合わせいただいた場合、メールアドレスとメッセージは返信のためにのみ使用します。' },
         { h: '当社の製品', p: 'StockMachine、MerchantGo、QuiroMedicにはそれぞれのサイトに独自のプライバシーポリシーがあり、各製品のご利用時に適用されます。' },
         { h: 'お客様の権利', p: '当社が保有するお客様の情報へのアクセス、訂正、削除、またはその利用への異議（ARCO権）については、{email} までご連絡ください。20営業日以内に回答します。' },
@@ -115,7 +115,7 @@ export const legal = {
       sections: [
         { h: 'Кто отвечает за данные', p: 'Comet Pocket Machinery — торговое наименование физического лица (persona física) из Сьюдад-Хуареса, штат Чиуауа, Мексика, которое отвечает за персональные данные в соответствии с Федеральным законом Мексики о защите персональных данных, находящихся у частных лиц (LFPDPPP). Контакт: {email}.' },
         { h: 'Что собирает этот сайт', p: 'Ничего о вас: ни учётных записей, ни форм, ни cookie, ни аналитики. Он лишь запоминает выбранный язык в вашем браузере.' },
-        { h: 'Хостинг', p: 'Сайт размещён на GitHub Pages. Как и любой хостинг, GitHub может записывать ваш IP-адрес, чтобы доставлять и защищать сайт, согласно своему заявлению о конфиденциальности.' },
+        { h: 'Хостинг', p: 'Сайт размещён на GitHub Pages. Как и любой хостинг, GitHub может записывать ваш IP-адрес, чтобы доставлять и защищать сайт, согласно своему заявлению о конфиденциальности. Шрифты загружаются с Google Fonts, поэтому при открытии страницы Google также получает ваш IP-адрес.' },
         { h: 'Электронная почта', p: 'Если вы нам напишете, мы используем ваш адрес и сообщение только для ответа.' },
         { h: 'Наши продукты', p: 'У StockMachine, MerchantGo и QuiroMedic есть собственные политики конфиденциальности на их сайтах; они действуют, когда вы пользуетесь этими продуктами.' },
         { h: 'Ваши права', p: 'Чтобы получить доступ к данным о вас, исправить или удалить их либо возразить против их использования (права ARCO), напишите на {email}; мы ответим в течение 20 рабочих дней.' },
