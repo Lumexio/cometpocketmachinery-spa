@@ -1,6 +1,6 @@
 import React from 'react';
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { render, screen, cleanup, within } from '@testing-library/react';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { render, screen, cleanup, within, fireEvent, act } from '@testing-library/react';
 import App from './App';
 import { legal } from './legal';
 import { LANGUAGES } from './i18n';
@@ -34,6 +34,53 @@ describe('legal pages', () => {
     window.history.pushState({}, 'Test', '/privacy');
     render(<App />);
     expect(screen.getByRole('link', { name: 'Products' }).getAttribute('href')).toBe('/#products');
+  });
+
+  it('scroll to the Products section when its link is followed from a legal page', () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.history.pushState({}, 'Test', '/terms');
+    render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Products' }));
+    expect(window.location.pathname + window.location.hash).toBe('/#products');
+    expect(scrollIntoView).toHaveBeenCalled();
+    expect(scrollIntoView.mock.contexts.at(-1).id).toBe('products');
+  });
+
+  it('leave Back to the browser instead of jumping to the top', () => {
+    window.history.pushState({}, 'Test', '/');
+    render(<App />);
+    fireEvent.click(screen.getByRole('link', { name: 'Products' }));
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    act(() => {
+      window.history.replaceState(window.history.state, '', '/');
+      window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    });
+    expect(window.location.hash).toBe('');
+    expect(scrollTo).not.toHaveBeenCalled();
+    scrollTo.mockRestore();
+  });
+
+  it('scroll to Products again when the link is clicked twice', () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    window.history.pushState({}, 'Test', '/');
+    render(<App />);
+    const link = screen.getByRole('link', { name: 'Products' });
+    fireEvent.click(link);
+    fireEvent.click(link);
+    expect(scrollIntoView).toHaveBeenCalledTimes(2);
+  });
+
+  it('ignore a malformed fragment instead of crashing', () => {
+    window.history.pushState({}, 'Test', '/terms#%E0%A4%A');
+    render(<App />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Terms of Use');
+  });
+
+  it('date each document on its own', () => {
+    expect(legal.en.privacy.updated).toContain('December 30');
+    expect(legal.en.terms.updated).toContain('December 29');
   });
 
   it('show the privacy policy with the contact address, in the chosen language', () => {
