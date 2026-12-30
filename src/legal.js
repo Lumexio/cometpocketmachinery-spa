@@ -5,9 +5,9 @@ export const legal = {
   en: {
     privacyLink: 'Privacy Policy',
     termsLink: 'Terms of Use',
-    updated: 'Last updated: December 30, 2026',
     privacy: {
       title: 'Privacy Policy',
+      updated: 'Last updated: December 30, 2026',
       sections: [
         { h: 'Who is responsible', p: 'Comet Pocket Machinery is the trade name of an individual (persona física) based in Ciudad Juárez, Chihuahua, Mexico, responsible for personal data under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties (LFPDPPP). Contact: {email}.' },
         { h: 'What this site collects', p: 'Nothing about you: no accounts, no forms, no cookies, no analytics. It only remembers your language choice in your browser.' },
@@ -19,6 +19,7 @@ export const legal = {
     },
     terms: {
       title: 'Terms of Use',
+      updated: 'Last updated: December 29, 2026',
       sections: [
         { h: 'This site', p: 'This site describes the Comet Pocket Machinery products. Using a product is governed by the terms on that product’s site.' },
         { h: 'Content', p: 'The text, names and logos on this site belong to Comet Pocket Machinery. You may link to it and quote it with attribution.' },
@@ -31,9 +32,9 @@ export const legal = {
   es: {
     privacyLink: 'Aviso de privacidad',
     termsLink: 'Términos de uso',
-    updated: 'Última actualización: 30 de diciembre de 2026',
     privacy: {
       title: 'Aviso de privacidad',
+      updated: 'Última actualización: 30 de diciembre de 2026',
       sections: [
         { h: 'Responsable', p: 'Comet Pocket Machinery es el nombre comercial de una persona física con domicilio en Ciudad Juárez, Chihuahua, México, responsable de los datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP). Contacto: {email}.' },
         { h: 'Qué recaba este sitio', p: 'Nada sobre ti: sin cuentas, sin formularios, sin cookies y sin analítica. Solo recuerda en tu navegador el idioma que elegiste.' },
@@ -45,6 +46,7 @@ export const legal = {
     },
     terms: {
       title: 'Términos de uso',
+      updated: 'Última actualización: 29 de diciembre de 2026',
       sections: [
         { h: 'Este sitio', p: 'Este sitio describe los productos de Comet Pocket Machinery. El uso de cada producto se rige por los términos publicados en el sitio de ese producto.' },
         { h: 'Contenido', p: 'Los textos, nombres y logotipos de este sitio pertenecen a Comet Pocket Machinery. Puedes enlazarlo y citarlo indicando la fuente.' },
@@ -57,9 +59,9 @@ export const legal = {
   fr: {
     privacyLink: 'Politique de confidentialité',
     termsLink: 'Conditions d’utilisation',
-    updated: 'Dernière mise à jour : 30 décembre 2026',
     privacy: {
       title: 'Politique de confidentialité',
+      updated: 'Dernière mise à jour : 30 décembre 2026',
       sections: [
         { h: 'Responsable', p: 'Comet Pocket Machinery est le nom commercial d’une personne physique (persona física) établie à Ciudad Juárez, Chihuahua, Mexique, responsable des données personnelles au sens de la loi fédérale mexicaine sur la protection des données personnelles détenues par les particuliers (LFPDPPP). Contact : {email}.' },
         { h: 'Ce que ce site collecte', p: 'Rien sur vous : ni compte, ni formulaire, ni cookies, ni outils d’analyse. Il mémorise seulement votre choix de langue dans votre navigateur.' },
@@ -71,6 +73,7 @@ export const legal = {
     },
     terms: {
       title: 'Conditions d’utilisation',
+      updated: 'Dernière mise à jour : 29 décembre 2026',
       sections: [
         { h: 'Ce site', p: 'Ce site présente les produits Comet Pocket Machinery. L’utilisation d’un produit est régie par les conditions publiées sur le site de ce produit.' },
         { h: 'Contenu', p: 'Les textes, noms et logos de ce site appartiennent à Comet Pocket Machinery. Vous pouvez y faire un lien et le citer en mentionnant la source.' },
@@ -83,9 +86,9 @@ export const legal = {
   ja: {
     privacyLink: 'プライバシーポリシー',
     termsLink: '利用条件',
-    updated: '最終更新日：2026年12月30日',
     privacy: {
       title: 'プライバシーポリシー',
+      updated: '最終更新日：2026年12月30日',
       sections: [
         { h: '責任者', p: 'Comet Pocket Machineryは、メキシコ・チワワ州シウダー・フアレスを拠点とする個人事業主（persona física）の商号です。この個人が、メキシコの「私人が保有する個人データの保護に関する連邦法（LFPDPPP）」に基づき個人データに責任を負います。連絡先：{email}。' },
         { h: 'このサイトが収集する情報', p: 'お客様に関する情報は何も収集しません。アカウント、フォーム、Cookie、分析ツールはありません。ブラウザに言語の選択だけを保存します。' },
@@ -97,6 +100,7 @@ export const legal = {
     },
     terms: {
       title: '利用条件',
+      updated: '最終更新日：2026年12月29日',
       sections: [
         { h: 'このサイト', p: 'このサイトはComet Pocket Machineryの製品を紹介するものです。各製品の利用には、その製品のサイトに掲載された規約が適用されます。' },
         { h: 'コンテンツ', p: 'このサイトの文章、名称、ロゴはComet Pocket Machineryに帰属します。出典を明記すれば、リンクや引用は自由です。' },
@@ -109,9 +113,9 @@ export const legal = {
   ru: {
     privacyLink: 'Политика конфиденциальности',
     termsLink: 'Условия использования',
-    updated: 'Последнее обновление: 30 декабря 2026 г.',
     privacy: {
       title: 'Политика конфиденциальности',
+      updated: 'Последнее обновление: 30 декабря 2026 г.',
       sections: [
         { h: 'Кто отвечает за данные', p: 'Comet Pocket Machinery — торговое наименование физического лица (persona física) из Сьюдад-Хуареса, штат Чиуауа, Мексика, которое отвечает за персональные данные в соответствии с Федеральным законом Мексики о защите персональных данных, находящихся у частных лиц (LFPDPPP). Контакт: {email}.' },
         { h: 'Что собирает этот сайт', p: 'Ничего о вас: ни учётных записей, ни форм, ни cookie, ни аналитики. Он лишь запоминает выбранный язык в вашем браузере.' },
@@ -123,6 +127,7 @@ export const legal = {
     },
     terms: {
       title: 'Условия использования',
+      updated: 'Последнее обновление: 29 декабря 2026 г.',
       sections: [
         { h: 'Этот сайт', p: 'Этот сайт рассказывает о продуктах Comet Pocket Machinery. Использование каждого продукта регулируется условиями на сайте этого продукта.' },
         { h: 'Содержимое', p: 'Тексты, названия и логотипы на этом сайте принадлежат Comet Pocket Machinery. Вы можете ссылаться на сайт и цитировать его с указанием источника.' },
